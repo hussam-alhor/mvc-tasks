@@ -1,37 +1,51 @@
 ﻿@model List<MvcTodoApp.Models.TaskItem>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <title>تطبيق المهام اليومية - MVC</title>
-</head>
-<body>
-    <h1>قائمة المهام اليومية</h1>
-    <ul>
-        @foreach (var task in Model)
-        {
-            <li>
-                @if(task.IsComplete)
+@{
+    ViewData["Title"] = "قائمة المهام اليومية";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 m-0">قائمة المهام اليومية</h1>
+</div>
+
+<ul class="list-group">
+    @foreach (var task in Model)
+    {
+        <li class="list-group-item d-flex align-items-center justify-content-between">
+            <div>
+                @if (task.IsComplete)
                 {
-                    <s>@task.Title</s>
+                    <span class="text-decoration-line-through text-muted">@task.Title</span>
                 }
                 else
                 {
-                    @task.Title
-                    <form method="post" asp-action="CompleteTask" style="display:inline;">
-                        <input type="hidden" name="id" value="@task.Id" />
-                        <button type="submit">اكتملت</button>
-                    </form>
-
+                    <span>@task.Title</span>
                 }
-            </li>
-        }
-    </ul>
+            </div>
 
-    <form method="post" asp-action="AddTask">
-        <input type="text" name="title" placeholder="أضف مهمة جديدة" />
-        <button type="submit">إضافة</button>
-    </form>
-</body>
-</html>
+            @if (!task.IsComplete)
+            {
+                <div class="d-flex gap-2">
+                    <form method="post" asp-action="CompleteTask" class="m-0">
+                        <input type="hidden" name="id" value="@task.Id" />
+                        <button type="submit" class="btn btn-success btn-sm">اكتملت</button>
+                    </form>
+                    <a asp-action="Edit" asp-route-id="@task.Id" class="btn btn-warning btn-sm">تعديل</a>
+                    <a asp-action="Delete" asp-route-id="@task.Id" class="btn btn-danger btn-sm">حذف</a>
+                </div>
+            }
+        </li>
+    }
+</ul>
+
+<hr />
+
+<form method="post" asp-action="AddTask" class="row g-2 align-items-center">
+    <div class="col-md-8">
+        <input type="text" class="form-control" name="title" placeholder="أضف مهمة جديدة" />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary w-100">إضافة</button>
+    </div>
+</form>
+

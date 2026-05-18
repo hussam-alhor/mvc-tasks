@@ -186,3 +186,4 @@ F:\2\هندسة 2\SV (1)\MvcTodoApp_SV\obj\Debug\net9.0\refint\MvcTodoApp.dll
 F:\2\هندسة 2\SV (1)\MvcTodoApp_SV\obj\Debug\net9.0\MvcTodoApp.pdb
 F:\2\هندسة 2\SV (1)\MvcTodoApp_SV\obj\Debug\net9.0\MvcTodoApp.genruntimeconfig.cache
 F:\2\هندسة 2\SV (1)\MvcTodoApp_SV\obj\Debug\net9.0\ref\MvcTodoApp.dll
+F:\2\هندسة 2\SV (1)\MvcTodoApp_SV\obj\Debug\net9.0\MvcTodoApp.sourcelink.json
